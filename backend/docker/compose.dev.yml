@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: cortex-postgres-dev
+    environment:
+      POSTGRES_DB: cortex
+      POSTGRES_USER: cortex
+      POSTGRES_PASSWORD: cortex
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-dev-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cortex"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cortex-dev
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cortex-backend-dev
+    environment:
+      DATABASE_URL: postgresql+asyncpg://cortex:cortex@postgres:5432/cortex
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+    networks:
+      - cortex-dev
+
+volumes:
+  postgres-dev-data:
+
+networks:
+  cortex-dev:
+    driver: bridge

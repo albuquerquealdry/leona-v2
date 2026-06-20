@@ -1,0 +1,26 @@
+{
+  "name": "cortex",
+  "description": "Personal Operating System based on AI using Flow Theory, WOOP, Behavioral Design, and AI Agents",
+  "stack": {
+    "backend": ["Python", "FastAPI", "Agno", "PostgreSQL", "Redis", "pgvector"],
+    "frontend": ["NextJS"],
+    "ai": ["Gemini"]
+  },
+  "architecture": {
+    "paradigms": ["DDD", "Clean Architecture", "Modular Monolith", "Event Driven", "Agent Oriented Design"],
+    "principles": [
+      "Domain boundaries are explicit",
+      "Business logic lives in domain layer",
+      "Infrastructure concerns are isolated",
+      "Agents communicate through orchestration only",
+      "No direct database access from agents"
+    ]
+  },
+  "personas": ["planner", "architect", "engineer", "reviewer"],
+  "workflows": ["sprint-planning", "refinement", "implementation", "code-review"],
+  "engineering_standards": {
+    "testing": ["unit", "integration", "e2e", "agent-tests"],
+    "observability": ["logging", "metrics", "tracing", "agent-telemetry"],
+    "code_quality": ["type-checking", "linting", "security-scanning"]
+  }
+}
